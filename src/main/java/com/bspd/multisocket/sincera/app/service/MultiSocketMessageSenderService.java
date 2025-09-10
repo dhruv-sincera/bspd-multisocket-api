@@ -113,7 +113,7 @@ public class MultiSocketMessageSenderService implements JsonMessageSenderService
             ch.writeAndFlush(Unpooled.copiedBuffer(node+ "\n", CharsetUtil.UTF_8))
                     .addListener((ChannelFutureListener) future -> {
                         if (!future.isSuccess()) {
-                            log.error("Send failed for source={}, cause={}", finalSource, future.cause().toString());
+                            log.error("Send failed for source={}, cause={}, \nmessage={}", finalSource, future.cause().toString(), node);
                         }
                         else {
                             log.info("Message pushed successfully : \n {} ", node);
